@@ -1,6 +1,8 @@
 """
 Initial migration for CalorieCoach multi-tenant schema
 """
+revision = '001_initial'
+down_revision = None
 from alembic import op
 import sqlalchemy as sa
 import uuid
@@ -23,7 +25,7 @@ def upgrade():
     op.create_table(
         'users',
         sa.Column('id', postgresql.UUID(as_uuid=True), primary_key=True, default=uuid.uuid4),
-        sa.Column('email', postgresql.CITEXT(), unique=True, nullable=False),
+    sa.Column('email', sa.String(), unique=True, nullable=False),
         sa.Column('password_hash', sa.String(), nullable=False),
         sa.Column('full_name', sa.String()),
         sa.Column('role_id', postgresql.UUID(as_uuid=True), sa.ForeignKey('roles.id', ondelete='RESTRICT'), nullable=False),
